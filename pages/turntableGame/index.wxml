@@ -1,0 +1,16 @@
+<view>
+  <scroll-view class="scroll-view" scroll-x enable-passive scroll-left="{{scrollLeft}}">
+    <view class="scroll-container" id="scroll">
+      <view class="card-item {{idx > 0 && selectCard ? 'translateX':''}}" wx:for="{{selectCards}}" wx:for-index="idx" wx:key="id">
+        <image class="card-img" src="{{item.img}}" />
+      </view>
+    </view>
+  </scroll-view>
+  <view id="roulette" class="card-container {{isRotating ? 'rotating':''}}" style="transform: rotate({{angle}}deg);--translateYDistance: {{translateYDistance}}px">
+    <view id="placeholder" class="card-item" style="transform: rotate(-{{angle}}deg);"></view>
+    <view class="card-item" style="transform: rotate({{item.angle}}deg);" wx:for="{{cards}}" wx:for-index="idx" wx:key="id">
+      <image class="card-img {{selectIndex === idx ? 'active':''}}" src="{{item.img}}" />
+    </view>
+  </view>
+  <view class="btn" bind:tap="handle">点击</view>
+</view>
