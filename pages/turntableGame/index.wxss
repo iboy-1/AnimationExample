@@ -1,26 +1,37 @@
 page {
+  --bigCardWidth: 316rpx;
+  --bigCardHeight: 500rpx;
+  --bigCardGap: 38rpx;
+  --smallCardWidth: 188rpx;
+  --smallCardHeight: 300rpx;
+  --cardTranslateTime: 800ms;
+  --cardTranslateDeleyTime: 100ms;
   width: 100vw;
   height: 100vh;
+  background-color: #0052EA;
   overflow: hidden;
 }
 
 .scroll-view {
-  margin-top: 10vh;
+  margin-top: 22vh;
   width: 100%;
   height: 580rpx;       /* 必须给高度！ */
   overflow: hidden;
 }
 
 .scroll-container {
+  height: 100%;
   white-space: nowrap;  /* 关键：不换行 */
   display: flex;
   flex-direction: row;
 }
 
 .scroll-view .card-item {
-  min-width: 365rpx;
-  height: 580rpx;
-  margin-right: 10rpx;
+  width: var(--bigCardWidth);
+  min-width: var(--bigCardWidth);
+  height: var(--bigCardHeight);
+  margin-right: var(--bigCardGap);
+  will-change: transform;
 }
 
 .card-container {
@@ -31,12 +42,14 @@ page {
   top: 65vh;
   left: -425rpx;
   transition: all 1.3s linear;
+  will-change: transform;
+  transform: translateZ(0); /* 开启硬件加速 */
 }
 
 .card-container .card-item {
   position: absolute;
-  width: 190rpx;
-  height: 302rpx;
+  width: var(--smallCardWidth);
+  height: var(--smallCardHeight);
   color: white;
   display: flex;
   align-items: center;
@@ -45,8 +58,9 @@ page {
   transform-origin: center 800rpx; /* 250px = 圆半径 */
   left: 50%;
   top: 0;
-  margin-left: -95rpx; /* 卡片宽度一半，居中 */
-  transition: all 700ms ease-in;
+  margin-left: calc(var(--smallCardWidth) / 2 * -1) ; /* 卡片宽度一半，居中 */
+  transition: all ease-in 400ms;
+  will-change: transform;
 }
 
 .card-img {
@@ -55,6 +69,7 @@ page {
   border-radius: 8rpx;
   transform-origin: center center;
   border: 1px solid transparent;
+  will-change: transform;
 }
 
 .active {
@@ -62,11 +77,21 @@ page {
 }
 
 .active.card-img {
-  animation: cardTranslateY 1500ms ease-in forwards 200ms;
+  animation: cardTranslateY var(--cardTranslateTime) ease-in forwards var(--cardTranslateDeleyTime);
+}
+
+.activeLeft.card-img {
+  animation: cardTranslateY var(--cardTranslateTime) ease-in forwards var(--cardTranslateDeleyTime),
+  cardTranslateXByOne 700ms ease-in forwards calc(var(--cardTranslateTime) + var(--cardTranslateDeleyTime));
+}
+
+.activeRight.card-img {
+  animation: cardTranslateY var(--cardTranslateTime) ease-in forwards var(--cardTranslateDeleyTime),
+  cardTranslateXByTwo 700ms ease-in forwards calc(var(--cardTranslateTime) + var(--cardTranslateDeleyTime));
 }
 
 .translateX {
-  animation: cardTranslateX 1500ms ease-in forwards 200ms;
+  animation: cardTranslateX var(--cardTranslateTime) ease-in forwards var(--cardTranslateDeleyTime);
 }
 
 .rotating {
@@ -87,7 +112,25 @@ page {
     transform: translateY(0) scale(1);
   }
   to {
-    transform: translateY(var(--translateYDistance)) scale(1.92);
+    transform: translateY(var(--translateYDistance)) scale(1.67);
+  }
+}
+
+@keyframes cardTranslateXByOne {
+  from {
+    transform: translate(0, var(--translateYDistance)) scale(1.67);
+  }
+  to {
+    transform: translate(calc((var(--bigCardWidth) + var(--bigCardGap)) * -1), var(--translateYDistance)) scale(1.67);
+  }
+}
+
+@keyframes cardTranslateXByTwo {
+  from {
+    transform: translate(0, var(--translateYDistance)) scale(1.67);
+  }
+  to {
+    transform: translate(calc((var(--bigCardWidth) + var(--bigCardGap))), var(--translateYDistance)) scale(1.67);
   }
 }
 
@@ -96,7 +139,7 @@ page {
     transform: translateX(0);
   }
   to {
-    transform: translateX(365rpx);
+    transform: translateX(calc(var(--bigCardWidth) + var(--bigCardGap)));
   }
 }
 

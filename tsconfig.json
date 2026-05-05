@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "strict": true,
+    "checkJs": false,
+    "noImplicitAny": false,
+    "allowJs": true,
+    "sourceMap": true,
+    "typeRoots": ["./node_modules/@types", "./typings"],
+    "types": ["miniprogram-api-typings"]
+  },
+  "include": ["pages/**/*", "components/**/*", "utils/**/*"],
+  "exclude": ["node_modules"]
+}

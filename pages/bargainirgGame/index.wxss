@@ -1,0 +1,177 @@
+page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #DAEBFD;
+}
+
+.loading-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #DAEBFD;
+  opacity: 1;
+  transition: opacity 1s linear;
+}
+
+.loading-hidden {
+  opacity: 0;
+}
+
+.loading-container .top {
+  width: 640rpx;
+  margin: 0 auto;
+}
+
+.loading-container .top image {
+  width: 100%;
+}
+
+@keyframes cooking {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-9750rpx);
+  }
+}
+
+.loading-container .bottom {
+  width: 750rpx;
+  height: 446rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.loading-container .bottom .table {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 750rpx;
+  height: 446rpx;
+  background: linear-gradient( 180deg, #FFDB9F 0%, #EEC37E 100%);
+  border-radius: 0rpx 0rpx 0rpx 0rpx;
+}
+
+.loading-container .bottom .cooking-box {
+  position: absolute;
+  top: -446rpx;
+  width: 100%;
+  margin-top: -372rpx;
+  overflow: hidden;
+}
+
+.img-box{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 9750rpx;
+  height: 100%;
+}
+
+.loading-container .bottom .cooking-box .loading-img {
+  height: 818rpx;
+  will-change: transform;
+  animation: cooking 1200ms steps(13, end) infinite;
+}
+
+
+
+.progress-bar {
+  --progress: 0.2;
+  width: 410rpx;
+  padding: 6rpx;
+  height: 42rpx;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 109rpx;
+}
+
+.progress {
+  width: calc(398rpx * var(--progress));
+  height: 30rpx;
+  background: #0052EA;
+  border-radius: 109rpx;
+  overflow: hidden;
+}
+
+.bargainirg-container {
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  transition: opacity 1s linear;
+}
+
+.bargainirg-container .header {
+  width: 100%;
+  height: 360rpx;
+  transform: translateY(-360rpx);
+  border-radius: 0 0 60rpx 60rpx;
+  background-color: #0052EA;
+  transition: transform 1000ms linear 500ms;
+}
+
+.bargainirg-container .header.header-show {
+  transform: translateY(0);
+}
+
+.bargainirg-img {
+  position: absolute;
+  bottom: 446rpx;
+  width: 750rpx;
+  height: 818rpx;
+}
+
+.product-img {
+  position: absolute;
+  bottom: 336rpx;
+  left: 238rpx;
+  right: 238rpx;
+  width: 276rpx;
+  height: 314rpx;
+}
+
+.bargainirg-container .table {
+  position: relative;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  align-items: center;
+  position: absolute;
+  width: 750rpx;
+  height: 446rpx;
+  background: linear-gradient( 180deg, #FFDB9F 0%, #EEC37E 100%);
+}
+
+.friend-img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 750rpx;
+  height: 616rpx;
+}
+
+.bargainirg-show {
+  opacity: 1;
+}
+
+@media screen and (max-height: 700px) {
+  .loading-container .top {
+    transform: scale(0.75); /* 整体缩小到 85% */
+    transform-origin: center top; /* 以顶部中心为基准点进行缩放 */
+  }
+  .loading-container .bottom .cooking-box {
+    transform: scale(0.75); /* 整体缩小到 85% */
+    transform-origin: center bottom; /* 以顶部中心为基准点进行缩放 */
+  }
+
+  .bargainirg-img {
+    transform: scale(0.75); /* 整体缩小到 85% */
+    transform-origin: bottom center; /* 以顶部中心为基准点进行缩放 */
+  }
+}

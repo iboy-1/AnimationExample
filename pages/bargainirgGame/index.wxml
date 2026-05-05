@@ -1,0 +1,37 @@
+<view class="loading-container {{loading ? '':'loading-hidden'}}">
+  <view class="top" style="margin-top: {{titleTop}}px;">
+    <image src="/pages/bargainirgGame/image/bargainirg-title.png" mode="widthFix" />
+  </view>
+  <view class="bottom">
+    <view class="cooking-box">
+      <view class="img-box">
+        <image class="loading-img" style="width: 4500rpx;" src="/pages/bargainirgGame/image/loading-1.png" mode="" />
+        <image class="loading-img" style="width: 5250rpx;" src="/pages/bargainirgGame/image/loading-2.png" mode="" />
+      </view>
+    </view>
+    <view class="table">
+      <view class="progress-bar">
+        <view class="progress" style="--progress: {{progress}}">
+        </view>
+      </view>
+      <view>快好了...再等等!</view>
+    </view>
+  </view>
+</view>
+
+<view class="bargainirg-container {{loading ? '':'bargainirg-show'}}">
+  <view class="header {{loading ? '':'header-show'}}"></view>
+  <view class="bargainirg">
+    <image class="bargainirg-img" src="/pages/bargainirgGame/image/bargainirg-init.png" mode="" />
+    <image class="bargainirg-img" src="/pages/bargainirgGame/image/bargainirg-fail.png" mode="" />
+    <image class="bargainirg-img" src="/pages/bargainirgGame/image/bargainirg-success.png" mode="" />
+  </view>
+  <view class="table">
+    <image class="product-img" src="/pages/bargainirgGame/image/product.png" mode="" />
+    <image hidden="{{inviteFriends !== 0}}" class="friend-img" src="/pages/bargainirgGame/image/friend-one.png" mode="" />
+    <image hidden="{{inviteFriends !== 1}}" class="friend-img" src="/pages/bargainirgGame/image/friend-two.png" mode="" />
+    <image hidden="{{inviteFriends !== 2}}" class="friend-img" src="/pages/bargainirgGame/image/friend-three.png" mode="" />
+    <image hidden="{{inviteFriends !== 3}}" class="friend-img" src="/pages/bargainirgGame/image/friend-four.png" mode="" />
+  </view>
+</view>
+

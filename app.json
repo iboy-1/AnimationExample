@@ -1,8 +1,9 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/logs/logs",
-    "pages/turntableGame/index"
+    "pages/bargainirgGame/index",
+    "pages/turntableGame/index",
+    "pages/logs/logs"
   ],
   "window": {
     "navigationBarTextStyle": "black",

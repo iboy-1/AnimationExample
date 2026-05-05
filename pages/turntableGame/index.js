@@ -51,7 +51,10 @@ Page({
     selectCard: null,
     scrollLeft: null,
     pxToRpx: 0,
-    translateYDistance: 0
+    translateYDistance: 0,
+    cardAnimateModel: 0,
+    selectCardTranslateX: true,
+    busy: false,
   },
 
   animateEnd() {
@@ -64,38 +67,63 @@ Page({
     
   },
 
-  createCardList(total = 40) {
-    const cards = [];
-    const angleStep = 360 / total; // 每张间隔角度
-
-    for (let index = 0; index < total; index++) {
-      const i = index % this.cardType.length;
-      cards.push({
-        ...this.cardType[i],
-        id: index,
-        angle: angleStep * index * -1
-      })
-    }
+  async getCardList() {
+    const {cards, myCardList} = await this.createCardList();
+    const cardAnimateModel = myCardList.length;
+    this.fillEmptyCard(myCardList);
     this.setData({
       cards,
-      selectCards: JSON.parse(JSON.stringify(cards))
+      selectCards: myCardList,
+      cardAnimateModel,
+      cardCopyList: JSON.parse(JSON.stringify(cards)),
     }, () => {
       this.setData({
-         scrollLeft: 182.5 / this.data.pxToRpx
+         scrollLeft: 142 / this.data.pxToRpx
       })
+    })
+  },
+
+  fillEmptyCard(cardList) {
+    if (cardList.length !== 2) return;
+    const emptyCard = {
+      type: 'empty'
+    }
+    cardList.splice(1, 0, emptyCard);
+  },
+
+  createCardList() {
+    const cards = [];
+    const angleStep = 360 / 40; // 每张间隔角度
+    return new Promise((resolve) => {
+      for (let index = 0; index < 40; index++) {
+        const i = index % this.cardType.length;
+        cards.push({
+          ...this.cardType[i],
+          id: index,
+          angle: angleStep * index * -1
+        })
+      }
+      resolve({
+        cards,
+        myCardList: []
+      });
     })
   },
   
   handle() {
-    const {cards, selectCards} = this.data;
+    const {cardCopyList, selectCards, cardAnimateModel, busy} = this.data;
+    if (busy) return;
     this.setData({
-      isRotating: true
+      isRotating: true,
+      busy: true,
+      cards: JSON.parse(JSON.stringify(cardCopyList)),
+      scrollLeft: 142 / this.data.pxToRpx
     }, () => {
       // 模拟接口请求时延
       setTimeout(() => {
         const selectId = Math.floor(Math.random() * 4) + 1;
-        const index = cards.findIndex((i, index) => index > 4 && i.cardTypeId === selectId);
-        const selectCard = cards[index];
+        const index = this.data.cards.findIndex((i, index) => index > 4 && i.cardTypeId === selectId);
+        const selectCard = this.data.cards[index];
         const targetAngle = index * 9;
         let angle =  180 + 180 + targetAngle;
         this.setData({
@@ -104,20 +132,42 @@ Page({
           selectCard,
           angle
         }, () => {
-          // setTimeout(() => {
-          //   cards.splice(index, 1);
-          //   cards.push(selectCard);
-          //   cards.forEach((i, index) => {
-          //     i.angle = -(index * 9);
-          //   })
-          //   selectCards.splice(1, 0 , selectCard)
-          //   this.setData({
-          //     cards,
-          //     selectCards,
-          //     selectIndex: null,
-          //     selectCard: null
-          //   })
-          // }, 1700)
+          let baseDelay = 900;
+          let cardAnimateModelTemp = cardAnimateModel;
+          if (cardAnimateModelTemp < 3) {
+            baseDelay += 800;
+          }
+          if (cardAnimateModel === 2) {
+            this.setData({
+              selectCardTranslateX: false
+            })
+          }
+          cardAnimateModelTemp += 1;
+          setTimeout(() => {
+            this.data.cards.splice(index, 1);
+            this.data.cards.forEach((i, index) => {
+              i.angle = -(index * 9);
+            });
+            selectCards.splice(1, 0, selectCard);
+            this.fillEmptyCard(selectCards);
+
+            if (cardAnimateModel === 2) {
+              const idx = selectCards.findIndex(i => i.type && i.type === 'empty');
+              if (idx !== -1) {
+                selectCards.splice(idx, 1);
+              }
+            }
+            
+            this.setData({
+              selectCards,
+              busy: false,
+              cardAnimateModel: cardAnimateModelTemp,
+              selectCardTranslateX: true,
+              cards: this.data.cards,
+              selectIndex: null,
+              selectCard: null
+            })
+          }, baseDelay)
         })
       }, 2000)
     })
@@ -126,16 +176,24 @@ Page({
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady() {
+  async onReady() {
     this.data.pxToRpx = 750 / wx.getWindowInfo().windowWidth;
-    this.createCardList();
-    const query = wx.createSelectorQuery();
-    query.select("#placeholder").boundingClientRect();
-    query.select("#scroll").boundingClientRect();
-    query.exec(res => {
-      const translateYDistance = res[1].top - res[0].top + (190 / 2 );
-      this.setData({
-        translateYDistance
+    await this.getCardList();
+    await this.calcElementAttr();
+    
+  },
+
+  calcElementAttr() {
+    return new Promise((resolve, reject) => {
+      const query = wx.createSelectorQuery();
+      query.select("#placeholder").boundingClientRect();
+      query.select("#scroll").boundingClientRect();
+      query.exec(res => {
+        const translateYDistance = res[1].top - res[0].top + 51;
+        this.setData({
+          translateYDistance
+        })
+        resolve();
       })
     })
   },
