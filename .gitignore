@@ -1,0 +1,7 @@
+node_modules/
+.idea/
+
+.vscode/
+*.local.json
+project.private.config.json
+package-lock.json
