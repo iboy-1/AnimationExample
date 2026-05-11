@@ -1,5 +1,9 @@
 {
+  "scripts": {
+    "tsc": "tsc",
+    "watch": "tsc --watch"
+  },
   "devDependencies": {
-    "miniprogram-api-typings": "^5.1.3"
+    "miniprogram-api-typings": "^5.2.0"
   }
 }

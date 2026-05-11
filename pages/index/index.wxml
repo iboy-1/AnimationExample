@@ -1,6 +1,6 @@
 <!--index.wxml-->
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="container">
-    <button data-url="/pages/bargainirgGame/index" bind:tap="bindViewTap">去砍价</button>
+    <button data-url="/pages/bargainirgGame/index" bind:tap="bindViewTap">按钮</button>
   </view>
 </scroll-view>

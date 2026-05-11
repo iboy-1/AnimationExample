@@ -29,7 +29,10 @@
     "swc": false,
     "disableSWC": true,
     "disableUseStrict": false,
-    "useCompilerPlugins": false
+    "useCompilerPlugins": [
+      "typescript",
+      "sass"
+    ]
   },
   "condition": {},
   "editorSetting": {
